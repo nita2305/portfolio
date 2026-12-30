@@ -1,16 +1,26 @@
 ---
+import Layout from 'C:/Users/diana/portafolio/src/layouts/Layout.astro';
+import Hero from 'C:/Users/diana/portafolio/src/components/hero.astro';
+import About from 'C:/Users/diana/portafolio/src/components/about.astro';
+import Projects from 'C:/Users/diana/portafolio/src/components/research.astro';
+import ProjectDetail from 'C:/Users/diana/portafolio/src/components/research_detail.astro';
+import Experience from 'C:/Users/diana/portafolio/src/components/experience.astro';
+import Skills from 'C:/Users/diana/portafolio/src/components/skills.astro';
+import Communication from 'C:/Users/diana/portafolio/src/components/communication.astro';
+import WeeklyAndContact from 'C:/Users/diana/portafolio/src/components/WeeklyAndContact.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+C:\Users\diana\portafolio\src\pages
+C:\Users\diana\portafolio\src\pages\components
+C:\Users\diana\portafolio\src\pages\components\header.astro
+<Layout title="Diana Reina · Biologist | Early-career researcher | Science communicator">
+  <main class="page">
+    <Hero />
+    <About />
+    <Projects />
+    <ProjectDetail />
+    <Experience />
+    <Skills />
+    <Communication />
+    <WeeklyAndContact />
+  </main>
+</Layout>
