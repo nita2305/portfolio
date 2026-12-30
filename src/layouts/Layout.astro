@@ -41,7 +41,7 @@ const {
   <script is:inline>
     function showTab(hash) {
       const targetId = (hash || '#home').replace('#', '');
-      const sections = document.querySelectorAll('main.page > section, main.page > #home');
+      const sections = document.querySelectorAll('#home, #about, #research, #project, #experience, #skills, #communication, #weekly, #contact');
       let found = false;
 
       sections.forEach((sec) => {
@@ -515,19 +515,20 @@ footer{ padding:0 max(20px,6%) 48px; }
   color:var(--ink);
 }
 /* ===== MODO PESTAÑAS (mostrar solo la sección activa) ===== */
-main.page > section,
-main.page > #home {
-  display: none;
+#home, #about, #research, #project, #experience, #skills, #communication, #weekly, #contact {
+  display: none !important;
 }
 
-main.page > section.active,
-main.page > #home.active {
-  display: flex;
+#home.active {
+  display: block !important;
 }
 
-/* Ocultar el botón suelto de volver que quedó fuera de la sección */
-main.page > a.btn-soft-2 {
-  display: none;
+#about.active, #research.active, #project.active, #experience.active, #skills.active, #communication.active, #weekly.active, #contact.active {
+  display: flex !important;
+}
+
+.btn-soft-2 {
+  display: none !important;
 }
 
 
