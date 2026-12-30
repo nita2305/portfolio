@@ -33,11 +33,84 @@ const {
 <body>
   <Header />
 
-  <main class="page">
     <slot />
-  </main>
 
   <footer>© Diana Reina · <span lang="en">Biologist · Early-career researcher · Science communicator</span><span lang="es">Bióloga · Investigadora en formación · Comunicadora científica</span></footer>
+
+
+  <script is:inline>
+    function showTab(hash) {
+      const targetId = (hash || '#home').replace('#', '');
+      const sections = document.querySelectorAll('main.page > section, main.page > #home');
+      let found = false;
+
+      sections.forEach((sec) => {
+        if (sec.id === targetId) {
+          sec.classList.add('active');
+          found = true;
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+
+      if (!found && sections.length > 0) {
+        sections[0].classList.add('active');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href && href.length > 1) {
+        e.preventDefault();
+        history.pushState(null, '', href);
+        showTab(href);
+      }
+    });
+
+    window.addEventListener('popstate', () => showTab(window.location.hash));
+    showTab(window.location.hash || '#home');
+        // Cambio de idioma (EN/ES) y tema (Claro/Oscuro)
+    const root = document.documentElement;
+    function setLang(l) {
+      root.dataset.lang = l;
+      root.lang = l;
+      document.querySelectorAll('[data-set-lang]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+      });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+
+    function setTheme(t) {
+      if (t === 'dark') root.dataset.theme = 'dark';
+      else root.removeAttribute('data-theme');
+      const themeBtn = document.getElementById('theme');
+      if (themeBtn) themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+      try { localStorage.setItem('theme', t); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach((b) =>
+      b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang') || 'en'))
+    );
+
+    document.getElementById('theme')?.addEventListener('click', () =>
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')
+    );
+
+    let savedLang = null, savedTheme = null;
+    try {
+      savedLang = localStorage.getItem('lang');
+      savedTheme = localStorage.getItem('theme');
+    } catch (e) {}
+
+    setLang(savedLang || 'en');
+    setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  </script>
+
 </body>
 </html>
 
@@ -441,44 +514,23 @@ footer{ padding:0 max(20px,6%) 48px; }
   letter-spacing:-0.03em;
   color:var(--ink);
 }
+/* ===== MODO PESTAÑAS (mostrar solo la sección activa) ===== */
+main.page > section,
+main.page > #home {
+  display: none;
+}
+
+main.page > section.active,
+main.page > #home.active {
+  display: flex;
+}
+
+/* Ocultar el botón suelto de volver que quedó fuera de la sección */
+main.page > a.btn-soft-2 {
+  display: none;
+}
+
 
 </style>
 
-    <script is:inline>
-    const root = document.documentElement;
-
-    function setLang(l) {
-      root.dataset.lang = l;
-      root.lang = l;
-      document.querySelectorAll('[data-set-lang]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
-      });
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-
-    function setTheme(t) {
-      if (t === 'dark') root.dataset.theme = 'dark';
-      else root.removeAttribute('data-theme');
-      const themeBtn = document.getElementById('theme');
-      if (themeBtn) themeBtn.textContent = t === 'dark' ? '☀' : '☾';
-      try { localStorage.setItem('theme', t); } catch (e) {}
-    }
-
-    document.querySelectorAll('[data-set-lang]').forEach((b) =>
-      b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang') || 'en'))
-    );
-
-    document.getElementById('theme')?.addEventListener('click', () =>
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')
-    );
-
-    let savedLang = null;
-    let savedTheme = null;
-    try {
-      savedLang = localStorage.getItem('lang');
-      savedTheme = localStorage.getItem('theme');
-    } catch (e) {}
-
-    setLang(savedLang || 'en');
-    setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  </script>
+   
